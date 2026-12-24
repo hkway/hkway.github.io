@@ -1,0 +1,43 @@
+// 文章質素檢查：node scripts/check-content.mjs
+// 檢查：frontmatter 必填欄位、封面檔案存在、slug 唔撞靜態頁、正文＋FAQ 中文字數（只計漢字）≥3000、
+//       正文漢字 ≥2500、H2 數量、 「30秒重點」3–4 點、更新紀錄、唔可以用其他網站嘅套語
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const DIR = 'src/content/posts';
+const RESERVED = ['about', 'contact', 'privacy', 'disclaimer', 'terms', 'search', 'archive', 'category', 'tag', 'author', '404', 'rss.xml', 'sitemap.xml', 'robots.txt', 'images', 'pagefind', 'subscribe'];
+const MIN_CJK = 3000;
+const MIN_BODY_CJK = 2500;
+let failed = false;
+const files = readdirSync(DIR).filter((x) => x.endsWith('.md'));
+if (files.length === 0) { console.log('✗ src/content/posts 冇文章'); process.exit(1); }
+for (const f of files) {
+  const slug = f.replace(/\.md$/, '');
+  const src = readFileSync(join(DIR, f), 'utf8');
+  const m = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const problems = [];
+  if (!m) { console.log(`✗ ${f}: 無 frontmatter`); failed = true; continue; }
+  const [, fm, body] = m;
+  for (const key of ['title', 'description', 'date', 'category', 'cover', 'coverAlt']) if (!new RegExp(`^${key}:`, 'm').test(fm)) problems.push(`缺少 ${key}`);
+  const cover = (fm.match(/^cover:\s*"?([^"\n]+)"?/m) || [])[1];
+  if (cover && !existsSync(join('public', cover))) problems.push(`封面不存在 public${cover}`);
+  if (RESERVED.includes(slug)) problems.push('slug 與保留路徑衝突');
+  if (!/^[a-z0-9-]+$/.test(slug)) problems.push('檔名只可用細楷英文、數字及 -');
+  const faqText = fm.slice(Math.max(0, fm.indexOf('faq:')));
+  const cjk = ((body + (fm.includes('faq:') ? faqText : '')).match(/[\u3400-\u9fff]/g) || []).length;
+  const bodyCjk = (body.match(/[\u3400-\u9fff]/g) || []).length;
+  const h2 = (body.match(/^## /gm) || []).length;
+  if (cjk < MIN_CJK) problems.push(`正文＋FAQ 中文字數 ${cjk} < ${MIN_CJK}`);
+  if (bodyCjk < MIN_BODY_CJK) problems.push(`正文中文字數 ${bodyCjk} < ${MIN_BODY_CJK}`);
+  if (h2 < 4) problems.push(`H2 只有 ${h2} 個`);
+  if (!/^faq:/m.test(fm)) problems.push('未有 faq');
+  const tk = (fm.match(/^takeaways:\n((?:  - .*\n?)+)/m) || [, ''])[1].split('\n').filter((l) => l.startsWith('  - ')).length;
+  if (tk < 3 || tk > 4) problems.push(`30秒重點（takeaways）要 3–4 點，而家 ${tk} 點`);
+  if (!/^changelog:/m.test(fm)) problems.push('未有 changelog（更新紀錄）');
+  if (!/^updated:/m.test(fm)) problems.push('未有 updated（最後核對日期）');
+  for (const banned of ['本文截至', '為你全面整理', '為你整理', '資料核對日期：']) if (body.includes(banned)) problems.push(`用咗套語「${banned}」`);
+  if (!body.includes('**資料來源**')) problems.push('文末缺少 **資料來源**');
+  console.log(`${problems.length ? '✗' : '✓'} ${slug}  中文字數(正文+FAQ)=${cjk}  正文=${bodyCjk}  H2=${h2}  重點=${tk}${problems.length ? '  → ' + problems.join('；') : ''}`);
+  if (problems.length) failed = true;
+}
+process.exit(failed ? 1 : 0);

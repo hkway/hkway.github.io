@@ -1,0 +1,40 @@
+---
+import { SITE, BRAND, FOOTER, CATEGORIES, newsletterForm } from '../../site.config.mjs';
+import Newsletter from './Newsletter.astro';
+const year = new Date().getFullYear();
+const { showNewsletter = true } = Astro.props;
+const nlOn = showNewsletter && !!newsletterForm(); // 未開通訂閱時唔好輸出空白 band
+---
+<footer class="site-footer">
+  {nlOn && <div class="footer-nl"><div class="wrap"><Newsletter variant="footer" id="nl-footer" /></div></div>}
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo logo--light" href="/">
+          <img class="logo-icon" src={BRAND.footerIcon} width="36" height="36" alt="" loading="lazy" decoding="async" />
+          <span class="logo-text"><span class="logo-name">{SITE.name}</span><span class="logo-sub">{SITE.tagline}</span></span>
+        </a>
+        <p>{BRAND.footerBlurb}</p>
+      </div>
+      <nav aria-label="內容範疇">
+        <h2>內容範疇</h2>
+        <ul>{Object.entries(CATEGORIES).map(([k, c]) => <li><a href={`/category/${k}/`}>{c.name}</a></li>)}</ul>
+      </nav>
+      <nav aria-label={FOOTER.about.title}>
+        <h2>{FOOTER.about.title}</h2>
+        <ul>{FOOTER.about.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+      </nav>
+      <nav aria-label={FOOTER.legal.title}>
+        <h2>{FOOTER.legal.title}</h2>
+        <ul>
+          {FOOTER.legal.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+          <li><a href="#" data-cookie-settings>Cookie 設定</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p><strong>重要提示：</strong>{SITE.name} 係獨立資訊網站，並非政府部門、港鐵公司、任何公共交通營辦商、航空公司或旅行社；<strong>本站不提供實時交通、票務、訂位或行程保證</strong>。所有內容只供一般參考，車費、班次、口岸開放時間、天氣警告及惡劣天氣交通安排，一律以政府及有關營運商最新公布為準；出門前請留意官方消息，惡劣天氣下應留在安全地方。如遇緊急情況請致電 999。</p>
+      <p class="copyright">© {SITE.foundedYear === year ? year : `${SITE.foundedYear}–${year}`} {SITE.name}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
