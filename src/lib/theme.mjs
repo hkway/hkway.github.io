@@ -62,7 +62,7 @@ export function themeVars(name = themeName()) {
     '--c-text': t.text,
     '--c-muted': muted,
     '--c-line': mix(t.primary, white, 0.88),
-    '--c-zebra': mix(t.primary, white, 0.965),
+    '--c-zebra': t.zebra || mix(t.primary, white, 0.965),
     '--c-on-primary-muted': ensure(mix(t.primary, white, 0.72), t.primary, 4.5, white),
   };
   return vars;

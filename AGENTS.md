@@ -67,7 +67,7 @@ scripts/check-content.mjs  文章質素檢查
 - 唔好自己作一個 publisher ID。
 
 ## 配色主題（THEME）
-- 現用 `THEME = 'hkway-indigo-amber'`：靛藍鐵道 `#243B6B` + 訊號琥珀 `#D9822B`，CTA 用深琥珀 `#A8570F`。
+- 現用 `THEME = 'hkway-mtr-signal'`：港鐵／口岸指示牌配色——鐵道靛藍 `#1D3557` + 港鐵指示紅 `#C84B31`（只作裝飾），月台灰白底 `#F5F7FA`、查表斑馬紋 `#EBF0F5`，CTA 用深指示紅 `#A9361F`。
 - 改 `site.config.mjs` 嘅 `THEMES` 或者 `THEME` 就換晒全站顏色；`src/lib/theme.mjs` 會自動調深到 WCAG AA（4.5:1）。用 `node -e "import('./src/lib/theme.mjs').then(m=>console.table(m.themeReport()))"` 核對全部 token ≥4.5。
 - 預覽可以 `HKWAY_THEME=<key> npm run build`。
 - 字體：系統字（PingFang HK／Noto Sans HK…）；標題用裝置本地宋體／Noto Serif，零下載。

@@ -143,24 +143,25 @@ export const adsEnabled = () => /^ca-pub-\d{10,20}$/.test(ADSENSE.publisherId.tr
 
 // =============================================================
 //  配色主題（THEME）
-//  HKWay 主題：靛藍鐵道 + 訊號琥珀，與同系列其他站嘅配色明確區分。
-//    primary #243B6B = 頁頭頂線、hero、H1/H2、表格標題列、logo（配白字）
-//    accent  #D9822B = 訊號琥珀，只作細小非文字裝飾（圖示、底線、進度、分隔）
-//    cta     #A8570F = 全站唯一實色白字按鈕（深琥珀），hover #8A460B、active #6E3708
+//  HKWay 主題：港鐵／口岸指示牌配色 + 月台紙感淺底，與同系列其他站嘅配色明確區分。
+//    primary #1D3557 = 鐵道靛藍（頁頭頂線、標題、表格標題列；淺底 11.52:1）
+//    accent  #C84B31 = 港鐵指示紅，只作裝飾／徽章／細線（淺底 4.34:1，小字用 accentInk）
+//    bg      #F5F7FA = 月台灰白紙感底；alt／查表斑馬紋 #EBF0F5
+//    cta     #A9361F = 深指示紅白字按鈕（白字 6.49:1 AA），hover #8A2A17、active #6E2010
 // =============================================================
 export const THEMES = {
-  'hkway-indigo-amber': {
-    label: '靛藍・琥珀',
-    primary: '#243B6B', accent: '#D9822B', bg: '#FFFFFF', alt: '#F5F7FB',
+  'hkway-mtr-signal': {
+    label: '港鐵指示牌・月台灰白',
+    primary: '#1D3557', accent: '#C84B31', bg: '#F5F7FA', alt: '#EBF0F5', zebra: '#EBF0F5',
     text: '#15213D', muted: '#4C566B',
-    accentInk: '#A8570F', success: '#2E8B74', successInk: '#243B6B',
-    cta: '#A8570F', ctaHover: '#8A460B', ctaActive: '#6E3708',
-    dealBg: '#EEF2FA', dealFg: '#243B6B', dealBorder: '#C3CFE6',
-    tagBg: '#FCF0E3', tagFg: '#8F4A0D',
+    accentInk: '#A9361F', success: '#2E8B74', successInk: '#1D3557',
+    cta: '#A9361F', ctaHover: '#8A2A17', ctaActive: '#6E2010',
+    dealBg: '#EDF2F7', dealFg: '#1D3557', dealBorder: '#C6D2DF',
+    tagBg: '#F9E9E5', tagFg: '#A9361F',
   },
 };
 // 現用主題。build 時可用環境變數 HKWAY_THEME 臨時覆蓋（只供預覽）。
-export const THEME = 'hkway-indigo-amber';
+export const THEME = 'hkway-mtr-signal';
 
 // =============================================================
 //  電郵訂閱（Newsletter）
