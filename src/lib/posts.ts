@@ -5,7 +5,9 @@ export type Post = CollectionEntry<'posts'>;
 
 export async function getPosts(): Promise<Post[]> {
   const all = await getCollection('posts', ({ data }) => !data.draft);
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  // 同日期文章以 id 定序，確保本機與 CI 建置輸出完全一致
+  return all.sort((a, b) =>
+    b.data.date.valueOf() - a.data.date.valueOf() || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
 export const postUrl = (p: Post) => `/${p.id}/`;
