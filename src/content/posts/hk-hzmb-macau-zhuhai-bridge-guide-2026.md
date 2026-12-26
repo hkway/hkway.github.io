@@ -6,7 +6,7 @@ updated: 2026-12-24
 category: border
 tags: ["港珠澳大橋", "金巴", "澳門", "珠海", "港車北上", "過關", "赴港旅客"]
 cover: "/images/covers/hk-hzmb-macau-zhuhai-bridge-guide-2026.webp"
-coverAlt: "港珠澳大橋寫實相片：日落金光下跨海斜拉橋延伸至遠方，一輛白色穿梭巴士駛過橋面，天空有暖色雲層"
+coverAlt: "日落金光下跨海斜拉橋延伸至遠方，一輛白色穿梭巴士駛過橋面，天空有暖色雲層。"
 author: editor
 takeaways:
   - "金巴（港珠澳大橋穿梭巴士）分**港珠線**（香港口岸↔珠海口岸）及**港澳線**（香港口岸↔澳門口岸），**全日24小時**，兩線同價。"
