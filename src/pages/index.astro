@@ -25,7 +25,7 @@ const jsonLd = [
   <section class="hw-top" aria-labelledby="hero-h">
     <div class="wrap">
       <p class="hw-kicker">香港過關・交通・打風出行速查</p>
-      <h1 id="hero-h" class="hw-h1">{h.title.join('')}</h1>
+      <h1 id="hero-h" class="hw-h1">{h.title.map((line, i) => (<span class={i === 0 ? 'hw-h1-l' : 'hw-h1-r'}>{line}</span>))}</h1>
       <a class="hw-search" href="/search/" aria-label="搜尋口岸時間、車費、班次">
         <svg class="hw-search-ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <span class="hw-search-ph">查口岸時間、車費、班次…</span>
