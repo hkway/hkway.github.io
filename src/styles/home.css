@@ -9,10 +9,9 @@
 .hw-h1 { margin: 0 0 12px; font-family: var(--font-display); font-size: 22px; line-height: 1.32; font-weight: 800; color: #fff; text-wrap: balance; }
 
 .hw-h1-l, .hw-h1-r { display: block; }
-@media (max-width: 639px) {
-  .hw-h1-l { text-align: left; }
-  .hw-h1-r { text-align: right; }
-}
+.hw-h1-l { text-align: left; }
+.hw-h1-r { text-align: right; }
+@media (min-width: 640px) { .hw-h1 { max-width: 560px; } }
 .hw-search { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 5px 0 12px; background: #fff; border: 2px solid transparent; border-radius: 8px; text-decoration: none; color: var(--c-text); }
 .hw-search:hover { border-color: var(--c-accent); color: var(--c-text); }
 .hw-search:focus-visible { outline: 3px solid var(--c-accent-on-primary, var(--c-accent)); outline-offset: 2px; }
